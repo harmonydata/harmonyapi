@@ -296,7 +296,11 @@ def get_cache() -> CacheResponse:
 
     vectors_list = []
     for vector_cache_value in vectors_cache.get_cache().values():
-        vectors_list.append(vector_cache_value)
+        # Convert cache dictionary to a list form which can be serialised
+        d = {}
+        for k, v in vector_cache_value.items():
+            d[k] = v.tolist()
+        vectors_list.append(d)
 
     return CacheResponse(
         instruments=instruments_list,

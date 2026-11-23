@@ -19,14 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [3.10.11]
+        python: [3.15.2]
 
     steps:
       - uses: actions/checkout@v4
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
