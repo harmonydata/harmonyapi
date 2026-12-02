@@ -29,6 +29,7 @@ import sys
 sys.path.append("./harmony/src")
 
 import asyncio
+import threading
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -40,6 +41,7 @@ from harmony_api.core.settings import settings
 from harmony_api.routers.health_check_router import router as health_check_router
 from harmony_api.routers.info_router import router as info_router
 from harmony_api.routers.text_router import router as text_router
+from harmony_api.routers.topics_router import router as topics_router, warm_up_topics
 from harmony_api.services.instruments_cache import InstrumentsCache
 from harmony_api.scheduler import scheduler
 from harmony_api.services.vectors_cache import VectorsCache
@@ -55,6 +57,9 @@ You can try Harmony at <a href="https://harmonydata.ac.uk/app">harmonydata.ac.uk
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     scheduler.start()
+
+    # Embed the topic reference items in the background, so start-up isn't held up
+    threading.Thread(target=warm_up_topics, daemon=True).start()
 
     yield
 
@@ -88,6 +93,7 @@ app_fastapi.add_middleware(GZipMiddleware)
 # Include routers
 app_fastapi.include_router(health_check_router, tags=["Health Check"])
 app_fastapi.include_router(text_router, tags=["Text"])
+app_fastapi.include_router(topics_router, tags=["Text"])
 app_fastapi.include_router(info_router, tags=["Info"])
 
 

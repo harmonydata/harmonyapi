@@ -13,6 +13,16 @@ def model_from_match_body_is_available(match_body: MatchBody) -> bool:
     return True
 
 
+def check_model_is_available(model_dict: dict) -> bool:
+    """
+    Check model availability, for endpoints whose body is not a MatchBody.
+    """
+
+    __check_model(model_dict)
+
+    return True
+
+
 def __check_model(model_dict: dict):
     if model_dict not in constants.ALL_HARMONY_API_MODELS:
         raise http_exceptions.CouldNotProcessRequestHTTPException(
