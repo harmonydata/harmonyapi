@@ -71,7 +71,8 @@ class TopicSuggestion(BaseModel):
 class TopicNeighbour(BaseModel):
     text: str = Field(description="A reference item")
     topic: str = Field(description="Its topic")
-    construct: Optional[str] = Field(None, description="Its finer construct, under the topic")
+    # "construct" is also a BaseModel method, so the field takes the name through an alias
+    construct_: Optional[str] = Field(None, alias="construct", description="Its finer construct, under the topic")
     similarity: float = Field(description="Cosine similarity to the item")
 
 
@@ -79,8 +80,9 @@ class ItemTopics(BaseModel):
     text: str = Field(description="The item, as sent")
     topic: str = Field(description="Best topic id")
     name: str = Field(description="Display name of the best topic")
-    construct: Optional[str] = Field(None, description="Finer construct under the best topic, e.g. sleep_problems "
-                                                       "or worry. Optional detail: less reliable than the topic.")
+    construct_: Optional[str] = Field(None, alias="construct",
+                                      description="Finer construct under the best topic, e.g. sleep_problems or worry. "
+                                                  "Optional detail: less reliable than the topic.")
     agreement: float = Field(description="Share of the 10 nearest reference items that have the best topic")
     auto: bool = Field(description="agreement >= auto_threshold: safe to apply without asking. Otherwise show the "
                                    "suggestions and let the user choose.")
