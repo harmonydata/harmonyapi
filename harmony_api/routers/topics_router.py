@@ -169,7 +169,7 @@ def label_topics(topics_body: TopicsBody) -> TopicsResponse:
 
     names = {t["topic_id"]: t["name"] for t in topics.topic_list()}
     items = []
-    for text, result in zip(topics_body.texts, results):
+    for text, result in zip(topics_body.texts, results, strict=True):
         items.append(ItemTopics(
             text=text,
             topic=result["topic"],

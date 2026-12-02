@@ -166,7 +166,7 @@ class TopicIndex:
         pool = min(max(POOL, neighbours, K), len(self.items))
         top = np.argpartition(-sims, pool - 1, axis=1)[:, :pool]
         out = []
-        for q, row, idx in zip(raw_q, sims, top):
+        for q, row, idx in zip(raw_q, sims, top, strict=True):
             idx = idx[np.argsort(-row[idx])]
             voters = idx[:K]
             votes, weight = Counter(), defaultdict(float)
