@@ -42,10 +42,10 @@ HUGGINGFACE_MENTAL_HEALTH_HARMONISATION_1 = {
 }
 
 # Multilingual E5 served by the delosis-embedding-api container
-# over HTTP (see services/delosis_e5_embeddings.py). Kept under the
+# over HTTP (see services/delosis_embeddings.py). Kept under the
 # "huggingface" framework because that is what the model is; it is simply not
-# loaded in-process. Only advertised as available when the embedder URL is
-# configured (HARMONY_E5_EMBEDDER_URL).
+# loaded in-process. Only advertised as available when the embedding service is
+# configured to serve it (HARMONY_EMBEDDER_URL, or HARMONY_E5_EMBEDDER_URL).
 DELOSIS_E5_BASE = {
     "framework": "huggingface",
     "model": "intfloat/multilingual-e5-base",

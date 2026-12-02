@@ -52,7 +52,7 @@ from harmony_api.constants import (
 )
 from harmony_api.core.settings import get_settings
 from harmony_api.services import azure_openai_embeddings
-from harmony_api.services import delosis_e5_embeddings
+from harmony_api.services import delosis_embeddings
 from harmony_api.services import google_embeddings
 from harmony_api.services import hugging_face_embeddings
 from harmony_api.services import openai_embeddings
@@ -142,10 +142,10 @@ def check_model_availability(model: dict) -> bool:
     """
 
     # E5 is served over HTTP, so it is only available when the
-    # embedder URL is configured. Checked before the generic Hugging Face
+    # Delosis embedding service is configured to serve it. Checked before the generic Hugging Face
     # branch because it shares that framework name.
     if model["model"] == DELOSIS_E5_BASE["model"]:
-        return delosis_e5_embeddings.is_configured()
+        return delosis_embeddings.is_configured()
 
     # Hugging Face
     if model["framework"] == "huggingface":
@@ -264,7 +264,7 @@ def get_vectorisation_function_for_model(model: dict) -> Callable | None:
             model["framework"] == DELOSIS_E5_BASE["framework"]
             and model["model"] == DELOSIS_E5_BASE["model"]
     ):
-        vectorisation_function = delosis_e5_embeddings.get_delosis_e5_embeddings
+        vectorisation_function = delosis_embeddings.get_delosis_e5_embeddings
 
     elif (
             model["framework"] == OPENAI_ADA_02["framework"]
