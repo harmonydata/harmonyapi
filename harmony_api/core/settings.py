@@ -45,8 +45,24 @@ class Settings(BaseSettings):
         default=None
     )
     # Base URL (or full /text/embed URL) of the delosis-embedding-api
-    # container that serves intfloat/multilingual-e5-base. When unset the E5 model
-    # is listed but reported as unavailable, so stock deployments are unaffected.
+    # container, and which models it embeds for Harmony (see
+    # services/delosis_embeddings.py). When unset the E5 model is listed but
+    # reported as unavailable, and every Hugging Face model runs in-process, so
+    # stock deployments are unaffected.
+    HARMONY_EMBEDDER_URL: str | None = Field(
+        description="URL of the Delosis embedding service, e.g. http://delosis-embedding-api:8000",
+        default=None,
+    )
+    HARMONY_EMBEDDER_TOKEN: str | None = Field(
+        description="Optional bearer token for the Delosis embedding service.",
+        default=None,
+    )
+    HARMONY_EMBEDDER_MODELS: str | None = Field(
+        description="Models the Delosis embedding service serves, comma separated: e5, minilm. "
+                    "Unset means E5 only, asked for without a model name.",
+        default=None,
+    )
+    # The earlier E5-only settings, still read when HARMONY_EMBEDDER_URL is unset.
     HARMONY_E5_EMBEDDER_URL: str | None = Field(
         description="URL of the Delosis E5 embedding service, e.g. http://delosis-embedding-api:8000",
         default=None,
