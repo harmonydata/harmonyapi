@@ -207,6 +207,17 @@ def match(
     instruments = match_body.instruments
     instruments = helpers.assign_missing_ids_to_instruments(instruments)
 
+    # A question holding only whitespace gets past the schema's min_length, and the
+    # matcher cannot give it a vector. Refuse it here as it does an empty question.
+    for instrument in instruments:
+        for question in instrument.questions:
+            if question.question_text is None or question.question_text.strip() == "":
+                raise http_exceptions.CouldNotProcessRequestHTTPException(
+                    "You cannot send an empty question to Harmony. "
+                    f"Instrument '{instrument.instrument_name}' has a question with no text: "
+                    "please remove all null and empty questions."
+                )
+
     # Get cached vectors of texts
     texts_cached_vectors = helpers.get_cached_text_vectors(
         instruments=instruments, query=query, model=model_dict
