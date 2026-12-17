@@ -50,6 +50,14 @@ if GOOGLE_APPLICATION_CREDENTIALS_DICT:
             )
         except NotFound:
             pass
+        except (Exception,) as e:
+            # An unreachable service or rejected credentials must not stop the
+            # API from starting: the model is reported as unavailable and the
+            # reason is logged.
+            print(
+                f"Google model {harmony_api_google_model['model']} "
+                f"is unavailable. Error: {str(e)}"
+            )
 
 
 def __get_google_embeddings(texts: list[str], model_name: str) -> np.ndarray:
