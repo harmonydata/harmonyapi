@@ -20,13 +20,19 @@ if settings.OPENAI_API_KEY:
 HARMONY_API_AVAILABLE_OPENAI_MODELS_LIST: List[str] = []
 if settings.OPENAI_API_KEY:
     print("INFO:\t  Checking OpenAI models...")
-    openai_client = OpenAI()
-    OPENAI_MODELS: List[str] = [x.id for x in openai_client.models.list()]
-    for harmony_api_openai_model in HARMONY_API_OPENAI_MODELS_LIST:
-        if harmony_api_openai_model["model"] in OPENAI_MODELS:
-            HARMONY_API_AVAILABLE_OPENAI_MODELS_LIST.append(
-                harmony_api_openai_model["model"]
-            )
+    # An unreachable service or a rejected key must not stop the API from
+    # starting: the OpenAI models are then reported as unavailable, as they
+    # are with no key, and the reason is logged.
+    try:
+        openai_client = OpenAI()
+        OPENAI_MODELS: List[str] = [x.id for x in openai_client.models.list()]
+        for harmony_api_openai_model in HARMONY_API_OPENAI_MODELS_LIST:
+            if harmony_api_openai_model["model"] in OPENAI_MODELS:
+                HARMONY_API_AVAILABLE_OPENAI_MODELS_LIST.append(
+                    harmony_api_openai_model["model"]
+                )
+    except (Exception,) as e:
+        print(f"OpenAI models are unavailable. Error: {str(e)}")
 
 
 def __get_openai_embeddings(texts: list[str], model_name: str) -> np.ndarray:
