@@ -32,6 +32,14 @@ if settings.AZURE_OPENAI_API_KEY and settings.AZURE_OPENAI_ENDPOINT:
             )
         except openai.NotFoundError:
             pass
+        except (Exception,) as e:
+            # An unreachable service or a rejected key must not stop the API
+            # from starting: the model is reported as unavailable and the
+            # reason is logged.
+            print(
+                f"Azure OpenAI model {harmony_api_azure_openai_model['model']} "
+                f"is unavailable. Error: {str(e)}"
+            )
 
 
 def __get_azure_openai_embeddings(texts: list[str], model_name: str) -> np.ndarray:
